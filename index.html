@@ -290,34 +290,55 @@
 
             <!-- Doctor profile page -->
             <section class="page-view" id="doctor-profile-page" data-page-view="doctor-profile" hidden>
-                <button type="button" class="text-button back-button" data-action="back-to-doctors">Back to doctors</button>
+                <button type="button" class="text-button back-button" data-action="back-to-doctors">← Back to doctors</button>
 
                 <div class="doctor-profile-layout">
-                    <section class="doctor-profile-card">
-                        <div class="doctor-profile-header">
-                            <div class="doctor-avatar" id="profile-doctor-avatar">SM</div>
-                            <div>
-                                <h1 id="profile-doctor-name">Dr. Sarah Mitchell</h1>
-                                <p id="profile-doctor-specialty">Cardiology</p>
-                                <p id="profile-doctor-experience">14 years experience</p>
+                    <div class="doctor-profile-main">
+                        <section class="doctor-profile-card">
+                            <div class="doctor-profile-header">
+                                <div class="doctor-avatar" id="profile-doctor-avatar">SM</div>
+                                <div class="doctor-profile-identity">
+                                    <h1 id="profile-doctor-name">Dr. Sarah Mitchell</h1>
+                                    <p class="doctor-profile-specialty" id="profile-doctor-specialty">Cardiology</p>
+                                    <p class="doctor-profile-facts" id="profile-doctor-credentials">Qualifications: MD, FACC</p>
+                                    <p class="doctor-profile-facts" id="profile-doctor-experience">14 years of experience</p>
+                                    <p class="doctor-profile-facts" id="profile-doctor-clinic">Lakeview Heart &amp; Vascular Center</p>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="doctor-details" id="doctor-details">
-                            <!-- Doctor details will be added here in a later step. -->
-                        </div>
+                        </section>
 
                         <section class="doctor-about">
-                            <h2>About the doctor</h2>
+                            <h2 id="doctor-about-heading">About Dr. Sarah Mitchell</h2>
                             <p id="doctor-biography"></p>
                         </section>
-                    </section>
 
-                    <aside class="booking-summary-card">
-                        <h2>Book an appointment</h2>
-                        <p>Choose a convenient date and time for your visit.</p>
+                        <div class="doctor-profile-info-grid">
+                            <section class="doctor-info-card">
+                                <h2>Qualifications</h2>
+                                <ul id="doctor-qualifications"></ul>
+                            </section>
+                            <section class="doctor-info-card doctor-location-card">
+                                <h2>Clinic Location</h2>
+                                <p id="doctor-location-name"></p>
+                                <p id="doctor-location-address"></p>
+                            </section>
+                        </div>
+
+                        <section class="doctor-availability-card">
+                            <h2>Available Days</h2>
+                            <div class="doctor-available-days" id="doctor-available-days"></div>
+                        </section>
+                    </div>
+
+                    <aside class="doctor-booking-card">
+                        <p class="doctor-booking-label">Consultation fee</p>
                         <p class="consultation-fee" id="doctor-consultation-fee"></p>
-                        <button type="button" class="btn btn-primary" data-action="start-booking">Book appointment</button>
+                        <div class="doctor-next-availability">
+                            <p><span aria-hidden="true">▦</span> Available</p>
+                            <p><span aria-hidden="true">◷</span> Next available</p>
+                            <strong id="doctor-next-available">Today</strong>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-action="start-booking">Book Appointment</button>
                     </aside>
                 </div>
             </section>
@@ -325,43 +346,68 @@
 
             <!-- Book appointment page -->
             <section class="page-view" id="booking-page" data-page-view="booking" hidden>
-                <button type="button" class="text-button back-button" data-action="back-to-doctor">Back to doctor profile</button>
+                <button type="button" class="text-button back-button" data-action="back-to-doctor">← Back to profile</button>
 
                 <div class="page-heading">
-                    <h1>Book an appointment</h1>
-                    <p>Choose your preferred date and available time.</p>
+                    <h1>Book Appointment</h1>
+                    <p id="booking-subtitle">Choose a date and time with Dr. Sarah Mitchell.</p>
                 </div>
 
                 <div class="booking-layout">
-                    <section class="booking-form-card">
-                        <div class="booking-doctor-summary" id="booking-doctor-summary">
-                            <!-- Selected doctor information will be added here later. -->
-                        </div>
-
-                        <section class="booking-section">
-                            <h2>Select a date</h2>
-                            <div class="calendar-container" id="appointment-calendar">
-                                <!-- Calendar dates will be added here in a later step. -->
+                    <div class="booking-sidebar">
+                        <section class="booking-doctor-card" id="booking-doctor-summary">
+                            <div class="booking-doctor-avatar" id="booking-doctor-avatar">SM</div>
+                            <div class="booking-doctor-info">
+                                <h2 id="booking-doctor-name">Dr. Sarah Mitchell</h2>
+                                <p id="booking-doctor-specialty">Cardiology</p>
+                                <p class="booking-doctor-detail" id="booking-doctor-clinic">Lakeview Heart &amp; Vascular Center</p>
+                                <p class="booking-doctor-detail" id="booking-doctor-experience">14 years of experience</p>
+                                <p class="booking-doctor-detail" id="booking-doctor-fee">Consultation fee: $120</p>
                             </div>
                         </section>
 
-                        <section class="booking-section">
-                            <h2>Select a time</h2>
+                        <section class="appointment-summary-card">
+                            <h2>Your appointment</h2>
+                            <div class="appointment-summary-row">
+                                <span>Date</span>
+                                <strong id="booking-selected-date">Not selected</strong>
+                            </div>
+                            <div class="appointment-summary-row">
+                                <span>Time</span>
+                                <strong id="booking-selected-time">Not selected</strong>
+                            </div>
+                            <div class="appointment-summary-row">
+                                <span>Fee</span>
+                                <strong id="booking-selected-fee">$120</strong>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="booking-calendar-column">
+                        <section class="booking-section calendar-card">
+                            <div class="booking-section-heading">
+                                <h2>Select a date</h2>
+                                <div class="calendar-controls">
+                                    <button type="button" data-action="previous-month" aria-label="Previous month">‹</button>
+                                    <strong id="calendar-month-label">December 2026</strong>
+                                    <button type="button" data-action="next-month" aria-label="Next month">›</button>
+                                </div>
+                            </div>
+                            <div class="calendar-weekdays" aria-hidden="true">
+                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div class="calendar-container" id="appointment-calendar"></div>
+                        </section>
+
+                        <section class="booking-section time-slots-card">
+                            <h2>Available time slots</h2>
                             <div class="time-slots" id="appointment-time-slots">
-                                <!-- Available time slots will be added here in a later step. -->
+                                <p class="time-slots-empty">Select a date to see available times.</p>
                             </div>
                         </section>
-
-                        <div class="form-group">
-                            <label for="appointment-reason">Reason for visit (optional)</label>
-                            <textarea id="appointment-reason" rows="4" placeholder="Briefly describe your symptoms or reason for visiting"></textarea>
-                        </div>
-
-                        <p class="form-error" id="booking-error" role="alert"></p>
-                        <button type="button" class="btn btn-primary" data-action="confirm-booking">Confirm appointment</button>
                     </section>
 
-                    <aside class="booking-summary-card">
+                    <aside class="patient-information-card">
                         <h2>Patient information</h2>
                         <div class="form-group">
                             <label for="patient-name">Full name</label>
@@ -375,12 +421,12 @@
                             <label for="patient-phone">Phone number</label>
                             <input autocomplete="tel" id="patient-phone" placeholder="(555) 000-0000" type="tel">
                         </div>
-                        <section class="booking-summary-details">
-                            <h3>Appointment summary</h3>
-                            <div id="booking-summary-details">
-                                <!-- Booking summary will be added here in a later step. -->
-                            </div>
-                        </section>
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for visit (optional)</label>
+                            <textarea id="appointment-reason" rows="3" placeholder="Briefly describe your symptoms or reason for visiting"></textarea>
+                        </div>
+                        <p class="form-error" id="booking-error" role="alert"></p>
+                        <button type="button" class="btn btn-primary" data-action="confirm-booking">Confirm Appointment</button>
                     </aside>
                 </div>
             </section>
@@ -448,7 +494,7 @@
                     <section class="profile-details-card">
                         <h2>Account details</h2>
                         <div class="profile-detail-list" id="profile-detail-list">
-                            <!-- User account details will be added here in a later step. -->
+                            <!-- User account details are rendered from the signed-in account. -->
                         </div>
                     </section>
                 </div>

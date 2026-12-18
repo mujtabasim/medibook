@@ -1,4 +1,4 @@
-@import url("https: //fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 /* MediBook shared design system — based on the Figma file */
 :root {
     --primary: #176B68;
@@ -686,30 +686,32 @@ a {
     padding: 28px 32px;
 }
 .profile-details-card h2 {
-    margin: 0 0 22px;
+    margin: 0 0 12px;
     color: var(--heading);
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 20px;
+    line-height: 28px;
 }
 .profile-detail-list {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 22px;
+    display: flex;
+    flex-direction: column;
 }
 .profile-detail {
-    padding-bottom: 14px;
+    display: grid;
+    grid-template-columns: minmax(140px,30%) minmax(0,1fr);
+    align-items: start;
+    gap: 24px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
-.profile-detail label {
-    display: block;
-    margin-bottom: 5px;
+.profile-detail-label {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
-.profile-detail p {
+.profile-detail-value {
     margin: 0;
     color: var(--heading);
     font-weight: 500;
+    white-space: pre-line;
 }
 /* Keep the single shared stylesheet responsive on every page */
 @media(max-width:900px) {
@@ -756,8 +758,9 @@ a {
     .profile-details-card {
         padding: 24px 20px;
     }
-    .profile-detail-list {
+    .profile-detail {
         grid-template-columns: 1fr;
+        gap: 4px;
     }
 }
 @media(max-width:560px) {
@@ -879,5 +882,229 @@ a {
 @media(max-width:900px) {
     .booking-layout {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Calendar booking flow */
+.booking-layout {
+    grid-template-columns: minmax(220px,.9fr) minmax(300px,1.15fr) minmax(260px,1fr);
+    align-items: start;
+}
+.booking-sidebar,.booking-calendar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.booking-doctor-card,.appointment-summary-card,.booking-section,.patient-information-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+}
+.booking-doctor-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0,1fr);
+    gap: 14px;
+}
+.booking-doctor-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+.booking-doctor-info h2,.appointment-summary-card h2,.booking-section h2,.patient-information-card h2 {
+    margin: 0 0 12px;
+    color: var(--heading);
+    font-size: 18px;
+    line-height: 26px;
+}
+.booking-doctor-info p {
+    margin: 0 0 6px;
+}
+.booking-doctor-info #booking-doctor-specialty {
+    color: var(--primary);
+    font-weight: 600;
+}
+.booking-doctor-detail {
+    color: var(--muted);
+    font-size: 12px;
+}
+.appointment-summary-card h2 {
+    margin-bottom: 8px;
+}
+.appointment-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+.appointment-summary-row:last-child {
+    border-bottom: 0;
+}
+.appointment-summary-row strong {
+    color: var(--heading);
+    text-align: right;
+}
+.booking-section-heading,.calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.booking-section-heading h2 {
+    margin: 0;
+}
+.calendar-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--heading);
+}
+.calendar-controls button:disabled {
+    cursor: not-allowed;
+    opacity: .4;
+}
+.calendar-controls strong {
+    color: var(--heading);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.calendar-weekdays,.calendar-container {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 5px;
+    text-align: center;
+}
+.calendar-weekdays {
+    margin: 16px 0 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+.calendar-day,.calendar-day-spacer {
+    min-width: 0;
+    min-height: 34px;
+}
+.calendar-day {
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--heading);
+}
+.calendar-day:hover:not(:disabled),.calendar-day.selected {
+    background: var(--primary);
+    color: #fff;
+}
+.calendar-day:disabled {
+    color: #B5C0CA;
+    cursor: not-allowed;
+}
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+}
+.time-slot-button {
+    min-height: 36px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--heading);
+    font-size: 12px;
+}
+.time-slot-button:hover,.time-slot-button.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.time-slots-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+}
+.patient-information-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.patient-information-card h2 {
+    margin-bottom: 0;
+}
+.patient-information-card textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-button);
+    resize: vertical;
+}
+.patient-information-card>.btn {
+    width: 100%;
+}
+.booking-calendar-column {
+    min-width: 0;
+}
+.confirmation-card {
+    max-width: 620px;
+    margin: 48px auto;
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+.confirmation-card h1 {
+    color: var(--heading);
+}
+.confirmation-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+.confirmation-details {
+    margin: 24px 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--background);
+    text-align: left;
+}
+.confirmation-details p {
+    margin: 6px 0;
+}
+@media(max-width:1000px) {
+    .booking-layout {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .patient-information-card {
+        grid-column: 1 / -1;
+    }
+}
+@media(max-width:640px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+    .patient-information-card {
+        grid-column: auto;
+    }
+    .booking-section,.patient-information-card,.booking-doctor-card,.appointment-summary-card {
+        padding: 18px;
     }
 }
