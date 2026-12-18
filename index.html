@@ -270,16 +270,16 @@
                         <label for="sort-filter">Sort by</label>
                         <select id="sort-filter">
                             <option value="recommended">Recommended</option>
-                            <option value="rating">Highest rating</option>
-                            <option value="fee-low">Lowest fee</option>
-                            <option value="experience">Most experience</option>
+                            <option value="experience">Experience (high to low)</option>
+                            <option value="fee-low">Fee (low to high)</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="results-heading">
                     <h2>Available specialists</h2>
-                    <p id="doctor-results-count">Doctors</p>
+                    <p id="doctor-results-count">6 doctors found</p>
+                    <button type="button" class="text-button" data-action="clear-filters">Clear Filters</button>
                 </div>
 
                 <div class="doctor-grid" id="doctor-results">
@@ -299,7 +299,7 @@
                             <div>
                                 <h1 id="profile-doctor-name">Dr. Sarah Mitchell</h1>
                                 <p id="profile-doctor-specialty">Cardiology</p>
-                                <p id="profile-doctor-rating">★ 4.9</p>
+                                <p id="profile-doctor-experience">14 years experience</p>
                             </div>
                         </div>
 
@@ -362,10 +362,25 @@
                     </section>
 
                     <aside class="booking-summary-card">
-                        <h2>Appointment summary</h2>
-                        <div id="booking-summary-details">
-                            <!-- Booking summary will be added here in a later step. -->
+                        <h2>Patient information</h2>
+                        <div class="form-group">
+                            <label for="patient-name">Full name</label>
+                            <input autocomplete="name" id="patient-name" placeholder="Your full name" type="text">
                         </div>
+                        <div class="form-group">
+                            <label for="patient-email">Email address</label>
+                            <input autocomplete="email" id="patient-email" placeholder="name@example.com" type="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-phone">Phone number</label>
+                            <input autocomplete="tel" id="patient-phone" placeholder="(555) 000-0000" type="tel">
+                        </div>
+                        <section class="booking-summary-details">
+                            <h3>Appointment summary</h3>
+                            <div id="booking-summary-details">
+                                <!-- Booking summary will be added here in a later step. -->
+                            </div>
+                        </section>
                     </aside>
                 </div>
             </section>
@@ -464,6 +479,6 @@
     <!-- Toast notification -->
     <div class="toast-message" id="toast-message" role="status" aria-live="polite" hidden></div>
 
-    <!-- JavaScript will be connected after the HTML structure is completed. -->
+    <script src="app.js" defer></script>
 </body>
 </html>

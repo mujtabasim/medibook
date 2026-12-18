@@ -11,9 +11,12 @@ A responsive, single-page front-end prototype based on the MediBook Figma applic
 ## Included
 
 - Login and sign-up screens
+- Signed-in profile name from sign-up, or from the login email when no full name is stored
 - Password-reset dialog
 - Home dashboard and specialty browsing
 - Doctor search, specialty/availability filters and sorting
+- Six Figma-reference specialists with matching specialties, experience, and fees
+- Inline validation messages for patient name, email, and phone fields
 - Doctor profiles
 - Appointment date/time selection and confirmation
 - Appointment list, cancellation and rescheduling
