@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#176B68" name="theme-color"/>
+<meta content="MediBook helps you find doctors and manage healthcare appointments." name="description"/>
+<title>My Appointments | MediBook</title>
+
+<!-- Main stylesheet -->
+<link href="styles.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="app-layout"><header class="navbar">
+<a href="home.html" class="logo" aria-label="MediBook home"><span class="logo-mark">+</span><span>MediBook</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="home.html" class="nav-link">Home</a>
+<a href="find-doctors.html" class="nav-link">Find Doctors</a>
+<a href="my-appointments.html" class="nav-link">My Appointments</a>
+<a href="profile.html" class="nav-link">Profile</a>
+</nav>
+<a class="nav-user" href="profile.html"><span class="user-avatar">AK</span><span>Ayesha Khan</span></a>
+
+</header><main class="page-container"><section class="page-view" data-page-view="appointments" id="appointments-page">
+<div class="page-heading">
+<h1>My Appointments</h1>
+<p>Review, reschedule, or cancel your upcoming visits.</p>
+</div>
+<section class="content-section">
+<div class="section-heading">
+<h2>Upcoming appointments</h2>
+<span id="upcoming-appointment-count">0 visits</span>
+</div>
+<div class="appointment-list" id="upcoming-appointments">
+<!-- Upcoming appointments will be added here in a later step. -->
+</div>
+</section>
+<section class="content-section">
+<div class="section-heading">
+<h2>Appointment history</h2>
+</div>
+<div class="appointment-list" id="appointment-history">
+<!-- Past appointments will be added here in a later step. -->
+</div>
+</section>
+</section></main></div>
+    <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#176B68" name="theme-color"/>
+<meta content="MediBook helps you find doctors and manage healthcare appointments." name="description"/>
+<title>Find Doctors | MediBook</title>
+
+
+<!-- Main stylesheet -->
+<link href="styles.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="app-layout"><header class="navbar">
+<a href="home.html" class="logo" aria-label="MediBook home"><span class="logo-mark">+</span><span>MediBook</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="home.html" class="nav-link">Home</a>
+<a href="find-doctors.html" class="nav-link">Find Doctors</a>
+<a href="my-appointments.html" class="nav-link">My Appointments</a>
+<a href="profile.html" class="nav-link">Profile</a>
+</nav>
+<a class="nav-user" href="profile.html"><span class="user-avatar">AK</span><span>Ayesha Khan</span></a>
+
+</header><main class="page-container"><section class="page-view" data-page-view="find-doctors" id="find-doctors-page">
+<div class="page-heading">
+<h1>Find Doctors</h1>
+<p>Browse verified specialists and find the right care for you.</p>
+</div>
+<div class="doctor-filters">
+<div class="form-group">
+<label for="doctor-search">Search</label>
+<input id="doctor-search" placeholder="Doctor name or specialty" type="search"/>
+</div>
+<div class="form-group">
+<label for="specialty-filter">Specialty</label>
+<select id="specialty-filter">
+<option value="all">All specializations</option>
+<option value="Cardiology">Cardiology</option>
+<option value="Neurology">Neurology</option>
+<option value="Dermatology">Dermatology</option>
+<option value="Orthopedics">Orthopedics</option>
+<option value="Pediatrics">Pediatrics</option>
+<option value="Dentistry">Dentistry</option>
+</select>
+</div>
+<div class="form-group">
+<label for="availability-filter">Availability</label>
+<select id="availability-filter">
+<option value="any">Any day</option>
+<option value="today">Today</option>
+<option value="week">This week</option>
+</select>
+</div>
+<div class="form-group">
+<label for="sort-filter">Sort by</label>
+<select id="sort-filter">
+<option value="recommended">Recommended</option>
+<option value="rating">Highest rating</option>
+<option value="fee-low">Lowest fee</option>
+<option value="experience">Most experience</option>
+</select>
+</div>
+</div>
+<div class="results-heading">
+<h2>Available specialists</h2>
+<p id="doctor-results-count">Doctors</p>
+</div>
+<div class="doctor-grid" id="doctor-results">
+<!-- Doctor search results will be added here in a later step. -->
+</div>
+</section></main></div>
+    <script src="app.js" defer></script>
+</body>
+</html>

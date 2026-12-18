@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#176B68" name="theme-color"/>
+<meta content="MediBook helps you find doctors and manage healthcare appointments." name="description"/>
+<title>Profile | MediBook</title>
+
+<!-- Main stylesheet -->
+<link href="styles.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="app-layout"><header class="navbar">
+<a href="home.html" class="logo" aria-label="MediBook home"><span class="logo-mark">+</span><span>MediBook</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="home.html" class="nav-link">Home</a>
+<a href="find-doctors.html" class="nav-link">Find Doctors</a>
+<a href="my-appointments.html" class="nav-link">My Appointments</a>
+<a href="profile.html" class="nav-link">Profile</a>
+</nav>
+<a class="nav-user" href="profile.html"><span class="user-avatar">AK</span><span>Ayesha Khan</span></a>
+
+</header><main class="page-container"><section class="page-view" data-page-view="profile" id="profile-page">
+<div class="page-heading">
+<h1>Profile</h1>
+<p>Manage your personal account details.</p>
+</div>
+<div class="profile-layout">
+<section class="profile-summary-card">
+<div class="user-avatar profile-avatar" id="profile-user-avatar">AK</div>
+<h2 id="profile-user-name">Ayesha Khan</h2>
+<p id="profile-user-email">ayesha.khan@example.com</p>
+<button class="btn btn-outline" data-action="logout" type="button">Log Out</button>
+</section>
+<section class="profile-details-card">
+<h2>Account details</h2>
+<div class="profile-detail-list" id="profile-detail-list">
+<!-- User account details will be added here in a later step. -->
+</div>
+</section>
+</div>
+</section></main></div>
+    <script src="app.js" defer></script>
+</body>
+</html>

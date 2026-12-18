@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#176B68" name="theme-color"/>
+<meta content="MediBook helps you find doctors and manage healthcare appointments." name="description"/>
+<title>Login | MediBook</title>
+<!-- Google Font -->
+
+
+
+<!-- Main stylesheet -->
+<link href="styles.css" rel="stylesheet"/>
+
+</head>
+<body>
+<main class="auth-layout" data-section="auth" id="auth-section">
+<!-- Branding panel -->
+<aside class="brand-panel">
+<a aria-label="MediBook home" class="logo" href="#">
+<span class="logo-mark">+</span>
+<span>MediBook</span>
+</a>
+<div class="brand-content">
+<h1>Your health, scheduled simply.</h1>
+<p>
+                    Find trusted specialists, choose a time that suits you,
+                    and manage every appointment in one place.
+                </p>
+<ul class="brand-benefits">
+<li>Verified specialists across six specialties</li>
+<li>Convenient appointment scheduling</li>
+<li>Easy rescheduling and cancellation</li>
+</ul>
+</div>
+<div class="brand-footer">
+<div aria-hidden="true" class="avatar-stack">
+<span>SM</span>
+<span>OR</span>
+<span>PN</span>
+<span>DL</span>
+</div>
+<p>Trusted by patients and specialists</p>
+</div>
+</aside>
+<!-- Login form -->
+<section class="auth-panel" data-view="login" id="login-section">
+<form class="auth-card" id="login-form">
+<div class="auth-heading">
+<h2>Welcome back</h2>
+<p>Log in to manage your appointments.</p>
+</div>
+<div class="form-group">
+<label for="login-email">Email address</label>
+<input autocomplete="email" id="login-email" name="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="login-password">Password</label>
+<input autocomplete="current-password" id="login-password" name="password" placeholder="Enter your password" required="" type="password"/>
+</div>
+<div class="auth-options">
+<label class="checkbox-label" for="remember-me">
+<input id="remember-me" name="remember" type="checkbox"/>
+                        Remember me
+                    </label>
+<button class="text-button" data-action="show-forgot-password" type="button">
+                        Forgot password?
+                    </button>
+</div>
+<button class="btn btn-primary" type="submit">Login</button>
+<p class="auth-switch">
+                    New to MediBook?
+                    <button class="text-button" data-action="show-signup" type="button">Sign Up</button>
+</p>
+</form>
+</section>
+<!-- Sign-up form -->
+<section class="auth-panel" data-view="signup" hidden="" id="signup-section">
+<form class="auth-card" id="signup-form">
+<div class="auth-heading">
+<h2>Create account</h2>
+<p>Sign up to start managing your appointments.</p>
+</div>
+<div class="form-group">
+<label for="signup-name">Full name</label>
+<input autocomplete="name" id="signup-name" name="name" placeholder="Your full name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="signup-email">Email address</label>
+<input autocomplete="email" id="signup-email" name="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="signup-password">Password</label>
+<input autocomplete="new-password" id="signup-password" name="password" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="signup-confirm-password">Confirm password</label>
+<input autocomplete="new-password" id="signup-confirm-password" name="confirm-password" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<button class="btn btn-primary" type="submit">Create account</button>
+<p class="auth-switch">
+                    Already have an account?
+                    <button class="text-button" data-action="show-login" type="button">Log In</button>
+</p>
+</form>
+</section>
+<!-- Forgot password form -->
+<section class="auth-panel" data-view="forgot-password" hidden="" id="forgot-password-section">
+<form class="auth-card" id="forgot-password-form">
+<div class="auth-heading">
+<h2>Forgot password?</h2>
+<p>Enter your email address to reset your password.</p>
+</div>
+<div class="form-group">
+<label for="reset-email">Email address</label>
+<input id="reset-email" name="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<button class="btn btn-primary" type="submit">Send reset link</button>
+<button class="text-button back-to-login" data-action="show-login" type="button">Back to Login</button>
+</form>
+</section>
+</main>
+    <script src="app.js" defer></script>
+</body>
+</html>

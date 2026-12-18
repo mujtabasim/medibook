@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176B68">
+    <meta name="description" content="MediBook helps you find doctors and manage healthcare appointments.">
+
+    <title>MediBook | Healthcare Appointments</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =========================================
+         AUTHENTICATION
+    ========================================== -->
+    <main class="auth-layout" id="auth-section" data-section="auth">
+
+        <!-- Branding panel -->
+        <aside class="brand-panel">
+            <a href="#" class="logo" aria-label="MediBook home">
+                <span class="logo-mark">+</span>
+                <span>MediBook</span>
+            </a>
+
+            <div class="brand-content">
+                <h1>Your health, scheduled simply.</h1>
+                <p>
+                    Find trusted specialists, choose a time that suits you,
+                    and manage every appointment in one place.
+                </p>
+
+                <ul class="brand-benefits">
+                    <li>Verified specialists across six specialties</li>
+                    <li>Convenient appointment scheduling</li>
+                    <li>Easy rescheduling and cancellation</li>
+                </ul>
+            </div>
+
+            <div class="brand-footer">
+                <div class="avatar-stack" aria-hidden="true">
+                    <span>SM</span>
+                    <span>OR</span>
+                    <span>PN</span>
+                    <span>DL</span>
+                </div>
+                <p>Trusted by patients and specialists</p>
+            </div>
+        </aside>
+
+        <!-- Login form -->
+        <section class="auth-panel" id="login-section" data-view="login">
+            <form class="auth-card" id="login-form">
+                <div class="auth-heading">
+                    <h2>Welcome back</h2>
+                    <p>Log in to manage your appointments.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">Email address</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-label" for="remember-me">
+                        <input type="checkbox" id="remember-me" name="remember">
+                        Remember me
+                    </label>
+                    <button type="button" class="text-button" data-action="show-forgot-password">
+                        Forgot password?
+                    </button>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Login</button>
+
+                <p class="auth-switch">
+                    New to MediBook?
+                    <button type="button" class="text-button" data-action="show-signup">Sign Up</button>
+                </p>
+            </form>
+        </section>
+
+        <!-- Sign-up form -->
+        <section class="auth-panel" id="signup-section" data-view="signup" hidden>
+            <form class="auth-card" id="signup-form">
+                <div class="auth-heading">
+                    <h2>Create account</h2>
+                    <p>Sign up to start managing your appointments.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-name">Full name</label>
+                    <input type="text" id="signup-name" name="name" placeholder="Your full name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email address</label>
+                    <input type="email" id="signup-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm password</label>
+                    <input type="password" id="signup-confirm-password" name="confirm-password" placeholder="Confirm your password" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create account</button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" class="text-button" data-action="show-login">Log In</button>
+                </p>
+            </form>
+        </section>
+
+        <!-- Forgot password form -->
+        <section class="auth-panel" id="forgot-password-section" data-view="forgot-password" hidden>
+            <form class="auth-card" id="forgot-password-form">
+                <div class="auth-heading">
+                    <h2>Forgot password?</h2>
+                    <p>Enter your email address to reset your password.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="reset-email">Email address</label>
+                    <input type="email" id="reset-email" name="email" placeholder="name@example.com" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send reset link</button>
+                <button type="button" class="text-button back-to-login" data-action="show-login">Back to Login</button>
+            </form>
+        </section>
+    </main>
+
+
+    <!-- =========================================
+         MAIN APPLICATION
+    ========================================== -->
+    <div class="app-layout" id="app-section" data-section="application" hidden>
+
+        <!-- Main navigation -->
+        <header class="navbar">
+            <a href="#" class="logo" data-page="home" aria-label="MediBook home">
+                <span class="logo-mark">+</span>
+                <span>MediBook</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home" class="nav-link" data-page="home">Home</a>
+                <a href="#find-doctors" class="nav-link" data-page="find-doctors">Find Doctors</a>
+                <a href="#appointments" class="nav-link" data-page="appointments">My Appointments</a>
+                <a href="#profile" class="nav-link" data-page="profile">Profile</a>
+            </nav>
+
+            <button type="button" class="nav-user" data-page="profile">
+                <span class="user-avatar" id="navigation-avatar">AK</span>
+                <span id="navigation-user-name">Ayesha Khan</span>
+            </button>
+        </header>
+
+        <!-- Application pages -->
+        <main class="page-container">
+
+            <!-- Home page -->
+            <section class="page-view" id="home-page" data-page-view="home" hidden>
+                <div class="page-heading">
+                    <h1 id="welcome-heading">Good morning, Ayesha</h1>
+                    <p>Find the right specialist and book your next appointment.</p>
+                </div>
+
+                <form class="search-bar" id="home-search-form">
+                    <label class="visually-hidden" for="home-search-input">Search doctors or specialties</label>
+                    <input type="search" id="home-search-input" placeholder="Search doctors or specialties">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Browse by specialty</h2>
+                        <button type="button" class="text-button" data-page="find-doctors">View all</button>
+                    </div>
+                    <div class="specialty-grid" id="home-specialty-list">
+                        <!-- Specialty cards will be added here in a later step. -->
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Recommended doctors</h2>
+                        <button type="button" class="text-button" data-page="find-doctors">View all doctors</button>
+                    </div>
+                    <div class="doctor-grid" id="recommended-doctors">
+                        <!-- Doctor cards will be added here in a later step. -->
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Your next appointment</h2>
+                        <button type="button" class="text-button" data-page="appointments">View appointments</button>
+                    </div>
+                    <div id="next-appointment-container">
+                        <!-- Next appointment content will be added here in a later step. -->
+                    </div>
+                </section>
+            </section>
+
+
+            <!-- Find doctors page -->
+            <section class="page-view" id="find-doctors-page" data-page-view="find-doctors" hidden>
+                <div class="page-heading">
+                    <h1>Find Doctors</h1>
+                    <p>Browse verified specialists and find the right care for you.</p>
+                </div>
+
+                <div class="doctor-filters">
+                    <div class="form-group">
+                        <label for="doctor-search">Search</label>
+                        <input type="search" id="doctor-search" placeholder="Doctor name or specialty">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialty-filter">Specialty</label>
+                        <select id="specialty-filter">
+                            <option value="all">All specializations</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Dentistry">Dentistry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availability-filter">Availability</label>
+                        <select id="availability-filter">
+                            <option value="any">Any day</option>
+                            <option value="today">Today</option>
+                            <option value="week">This week</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sort-filter">Sort by</label>
+                        <select id="sort-filter">
+                            <option value="recommended">Recommended</option>
+                            <option value="rating">Highest rating</option>
+                            <option value="fee-low">Lowest fee</option>
+                            <option value="experience">Most experience</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-heading">
+                    <h2>Available specialists</h2>
+                    <p id="doctor-results-count">Doctors</p>
+                </div>
+
+                <div class="doctor-grid" id="doctor-results">
+                    <!-- Doctor search results will be added here in a later step. -->
+                </div>
+            </section>
+
+
+            <!-- Doctor profile page -->
+            <section class="page-view" id="doctor-profile-page" data-page-view="doctor-profile" hidden>
+                <button type="button" class="text-button back-button" data-action="back-to-doctors">Back to doctors</button>
+
+                <div class="doctor-profile-layout">
+                    <section class="doctor-profile-card">
+                        <div class="doctor-profile-header">
+                            <div class="doctor-avatar" id="profile-doctor-avatar">SM</div>
+                            <div>
+                                <h1 id="profile-doctor-name">Dr. Sarah Mitchell</h1>
+                                <p id="profile-doctor-specialty">Cardiology</p>
+                                <p id="profile-doctor-rating">★ 4.9</p>
+                            </div>
+                        </div>
+
+                        <div class="doctor-details" id="doctor-details">
+                            <!-- Doctor details will be added here in a later step. -->
+                        </div>
+
+                        <section class="doctor-about">
+                            <h2>About the doctor</h2>
+                            <p id="doctor-biography"></p>
+                        </section>
+                    </section>
+
+                    <aside class="booking-summary-card">
+                        <h2>Book an appointment</h2>
+                        <p>Choose a convenient date and time for your visit.</p>
+                        <p class="consultation-fee" id="doctor-consultation-fee"></p>
+                        <button type="button" class="btn btn-primary" data-action="start-booking">Book appointment</button>
+                    </aside>
+                </div>
+            </section>
+
+
+            <!-- Book appointment page -->
+            <section class="page-view" id="booking-page" data-page-view="booking" hidden>
+                <button type="button" class="text-button back-button" data-action="back-to-doctor">Back to doctor profile</button>
+
+                <div class="page-heading">
+                    <h1>Book an appointment</h1>
+                    <p>Choose your preferred date and available time.</p>
+                </div>
+
+                <div class="booking-layout">
+                    <section class="booking-form-card">
+                        <div class="booking-doctor-summary" id="booking-doctor-summary">
+                            <!-- Selected doctor information will be added here later. -->
+                        </div>
+
+                        <section class="booking-section">
+                            <h2>Select a date</h2>
+                            <div class="calendar-container" id="appointment-calendar">
+                                <!-- Calendar dates will be added here in a later step. -->
+                            </div>
+                        </section>
+
+                        <section class="booking-section">
+                            <h2>Select a time</h2>
+                            <div class="time-slots" id="appointment-time-slots">
+                                <!-- Available time slots will be added here in a later step. -->
+                            </div>
+                        </section>
+
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for visit (optional)</label>
+                            <textarea id="appointment-reason" rows="4" placeholder="Briefly describe your symptoms or reason for visiting"></textarea>
+                        </div>
+
+                        <p class="form-error" id="booking-error" role="alert"></p>
+                        <button type="button" class="btn btn-primary" data-action="confirm-booking">Confirm appointment</button>
+                    </section>
+
+                    <aside class="booking-summary-card">
+                        <h2>Appointment summary</h2>
+                        <div id="booking-summary-details">
+                            <!-- Booking summary will be added here in a later step. -->
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+
+            <!-- Booking confirmation page -->
+            <section class="page-view" id="confirmation-page" data-page-view="confirmation" hidden>
+                <div class="confirmation-card">
+                    <div class="confirmation-icon" aria-hidden="true">✓</div>
+                    <h1>Appointment confirmed!</h1>
+                    <p>Your appointment has been successfully booked.</p>
+
+                    <div class="confirmation-details" id="confirmation-details">
+                        <!-- Confirmed appointment details will be added here later. -->
+                    </div>
+
+                    <button type="button" class="btn btn-primary" data-page="appointments">View my appointments</button>
+                </div>
+            </section>
+
+
+            <!-- My appointments page -->
+            <section class="page-view" id="appointments-page" data-page-view="appointments" hidden>
+                <div class="page-heading">
+                    <h1>My Appointments</h1>
+                    <p>Review, reschedule, or cancel your upcoming visits.</p>
+                </div>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Upcoming appointments</h2>
+                        <span id="upcoming-appointment-count">0 visits</span>
+                    </div>
+                    <div class="appointment-list" id="upcoming-appointments">
+                        <!-- Upcoming appointments will be added here in a later step. -->
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Appointment history</h2>
+                    </div>
+                    <div class="appointment-list" id="appointment-history">
+                        <!-- Past appointments will be added here in a later step. -->
+                    </div>
+                </section>
+            </section>
+
+
+            <!-- User profile page -->
+            <section class="page-view" id="profile-page" data-page-view="profile" hidden>
+                <div class="page-heading">
+                    <h1>Profile</h1>
+                    <p>Manage your personal account details.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <section class="profile-summary-card">
+                        <div class="user-avatar profile-avatar" id="profile-user-avatar">AK</div>
+                        <h2 id="profile-user-name">Ayesha Khan</h2>
+                        <p id="profile-user-email">ayesha.khan@example.com</p>
+                        <button type="button" class="btn btn-outline" data-action="logout">Log Out</button>
+                    </section>
+
+                    <section class="profile-details-card">
+                        <h2>Account details</h2>
+                        <div class="profile-detail-list" id="profile-detail-list">
+                            <!-- User account details will be added here in a later step. -->
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+
+    <!-- =========================================
+         SHARED INTERFACE ELEMENTS
+    ========================================== -->
+
+    <!-- Modal container for cancellation, rescheduling, and password reset -->
+    <div class="modal-backdrop" id="modal-container" hidden>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+            <button type="button" class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
+            <h2 id="modal-heading">Dialog heading</h2>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be updated in a later step. -->
+            </div>
+            <div class="modal-actions" id="modal-actions">
+                <!-- Modal buttons will be added here in a later step. -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast-message" id="toast-message" role="status" aria-live="polite" hidden></div>
+
+    <!-- JavaScript will be connected after the HTML structure is completed. -->
+</body>
+</html>

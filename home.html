@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#176B68" name="theme-color"/>
+<meta content="MediBook helps you find doctors and manage healthcare appointments." name="description"/>
+<title>Home | MediBook</title>
+
+
+<!-- Main stylesheet -->
+<link href="styles.css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="app-layout"><header class="navbar">
+<a href="home.html" class="logo" aria-label="MediBook home"><span class="logo-mark">+</span><span>MediBook</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="home.html" class="nav-link">Home</a>
+<a href="find-doctors.html" class="nav-link">Find Doctors</a>
+<a href="my-appointments.html" class="nav-link">My Appointments</a>
+<a href="profile.html" class="nav-link">Profile</a>
+</nav>
+<a class="nav-user" href="profile.html"><span class="user-avatar">AK</span><span>Ayesha Khan</span></a>
+
+</header><main class="page-container"><section class="page-view" data-page-view="home" id="home-page">
+<div class="page-heading">
+<h1 id="welcome-heading">Good morning, Ayesha</h1>
+<p>Find the right specialist and book your next appointment.</p>
+</div>
+<form class="search-bar" id="home-search-form">
+<label class="visually-hidden" for="home-search-input">Search doctors or specialties</label>
+<input id="home-search-input" placeholder="Search doctors or specialties" type="search"/>
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<section class="content-section">
+<div class="section-heading">
+<h2>Browse by specialty</h2>
+<button class="text-button" data-page="find-doctors" type="button">View all</button>
+</div>
+<div class="specialty-grid" id="home-specialty-list">
+<!-- Specialty cards will be added here in a later step. -->
+</div>
+</section>
+<section class="content-section">
+<div class="section-heading">
+<h2>Recommended doctors</h2>
+<button class="text-button" data-page="find-doctors" type="button">View all doctors</button>
+</div>
+<div class="doctor-grid" id="recommended-doctors">
+<!-- Doctor cards will be added here in a later step. -->
+</div>
+</section>
+<section class="content-section">
+<div class="section-heading">
+<h2>Your next appointment</h2>
+<button class="text-button" data-page="appointments" type="button">View appointments</button>
+</div>
+<div id="next-appointment-container">
+<!-- Next appointment content will be added here in a later step. -->
+</div>
+</section>
+</section></main></div>
+    <script src="app.js" defer></script>
+</body>
+</html>
