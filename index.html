@@ -205,7 +205,7 @@
                         <button type="button" class="text-button" data-page="find-doctors">View all</button>
                     </div>
                     <div class="specialty-grid" id="home-specialty-list">
-                        <!-- Specialty cards will be added here in a later step. -->
+                        <!-- Specialty cards are rendered from the doctor list. -->
                     </div>
                 </section>
 
@@ -215,7 +215,7 @@
                         <button type="button" class="text-button" data-page="find-doctors">View all doctors</button>
                     </div>
                     <div class="doctor-grid" id="recommended-doctors">
-                        <!-- Doctor cards will be added here in a later step. -->
+                        <!-- Recommended doctor cards are rendered from the doctor list. -->
                     </div>
                 </section>
 
@@ -225,7 +225,7 @@
                         <button type="button" class="text-button" data-page="appointments">View appointments</button>
                     </div>
                     <div id="next-appointment-container">
-                        <!-- Next appointment content will be added here in a later step. -->
+                        <!-- The current user's next appointment is rendered here. -->
                     </div>
                 </section>
             </section>
@@ -334,11 +334,11 @@
                         <p class="doctor-booking-label">Consultation fee</p>
                         <p class="consultation-fee" id="doctor-consultation-fee"></p>
                         <div class="doctor-next-availability">
-                            <p><span aria-hidden="true">▦</span> Available</p>
-                            <p><span aria-hidden="true">◷</span> Next available</p>
-                            <strong id="doctor-next-available">Today</strong>
+                            <p><span aria-hidden="true">▦</span><span id="doctor-available-label">Available Mon, Wed, Fri</span></p>
+                            <p><span aria-hidden="true">◷</span><span>Next available: <strong id="doctor-next-available">Today</strong></span></p>
                         </div>
                         <button type="button" class="btn btn-primary" data-action="start-booking">Book Appointment</button>
+                        <p class="doctor-booking-note">You’ll choose a date and time on the next step.</p>
                     </aside>
                 </div>
             </section>

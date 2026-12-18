@@ -2,9 +2,36 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const doctors = [
-        { id: 'sarah-mitchell', name: 'Dr. Sarah Mitchell', specialty: 'Cardiology', experience: 14, fee: 120, clinic: 'Lakeview Heart & Vascular Center', availability: 'today' },
+        {
+            id: 'sarah-mitchell',
+            name: 'Dr. Sarah Mitchell',
+            specialty: 'Cardiology',
+            experience: 14,
+            fee: 120,
+            clinic: 'Lakeview Heart & Vascular Center',
+            availability: 'today',
+            profile: {
+                credentials: 'MD, FACC',
+                biography: 'Dr. Mitchell is a board-certified cardiologist focused on preventive cardiology, heart failure management and women’s heart health. She takes a collaborative approach, helping patients understand their results and build realistic long-term plans.',
+                qualifications: [
+                    'MD, Johns Hopkins University School of Medicine',
+                    'Fellow, American College of Cardiology'
+                ],
+                address: '214 Maple Avenue, Suite 400, Boston, MA 02116',
+                availableDays: ['Mon', 'Wed', 'Fri']
+            }
+        },
         { id: 'omar-rahman', name: 'Dr. Omar Rahman', specialty: 'Neurology', experience: 12, fee: 140, clinic: 'NeuroCare Medical Center', availability: 'week' },
-        { id: 'priya-nair', name: 'Dr. Priya Nair', specialty: 'Dermatology', experience: 9, fee: 95, clinic: 'ClearSkin Dermatology Studio', availability: 'today' },
+        {
+            id: 'priya-nair',
+            name: 'Dr. Priya Nair',
+            specialty: 'Dermatology',
+            experience: 9,
+            fee: 95,
+            clinic: 'ClearSkin Dermatology Studio',
+            availability: 'today',
+            profile: { credentials: 'MD, FAAD' }
+        },
         { id: 'daniel-lee', name: 'Dr. Daniel Lee', specialty: 'Orthopedics', experience: 16, fee: 130, clinic: 'Summit Orthopedic Clinic', availability: 'week' },
         { id: 'amina-yusuf', name: 'Dr. Amina Yusuf', specialty: 'Pediatrics', experience: 11, fee: 85, clinic: 'Little Steps Pediatric Care', availability: 'today' },
         { id: 'james-okafor', name: 'Dr. James Okafor', specialty: 'Dentistry', experience: 8, fee: 75, clinic: 'BrightSmile Dental Clinic', availability: 'week' }
@@ -86,6 +113,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function appointmentTimeIsAvailable(date, time) {
+        const availableDays = selectedDoctor.profile?.availableDays;
+        if (availableDays) {
+            const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dateFromISO(date).getDay()];
+            if (!availableDays.includes(weekday)) return false;
+        }
         return appointmentDateTime({ date, time }) > new Date();
     }
 
@@ -284,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const welcomeHeading = document.getElementById('welcome-heading');
-        if (welcomeHeading) welcomeHeading.textContent = `Welcome, ${displayName}`;
+        if (welcomeHeading) welcomeHeading.textContent = `Welcome back, ${displayName}`;
 
         const profileName = document.getElementById('profile-user-name');
         const profileEmail = document.getElementById('profile-user-email');
@@ -295,6 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderProfileDetails(email);
         renderAppointments(email);
+        renderHomeDashboard(email);
         return displayName;
     }
 
@@ -318,17 +351,111 @@ document.addEventListener('DOMContentLoaded', () => {
         const avatar = document.getElementById('profile-doctor-avatar');
         const name = document.getElementById('profile-doctor-name');
         const specialty = document.getElementById('profile-doctor-specialty');
+        const credentials = document.getElementById('profile-doctor-credentials');
         const experience = document.getElementById('profile-doctor-experience');
+        const clinic = document.getElementById('profile-doctor-clinic');
         const details = document.getElementById('doctor-details');
         const fee = document.getElementById('doctor-consultation-fee');
+        const aboutHeading = document.getElementById('doctor-about-heading');
+        const biography = document.getElementById('doctor-biography');
+        const qualifications = document.getElementById('doctor-qualifications');
+        const locationName = document.getElementById('doctor-location-name');
+        const locationAddress = document.getElementById('doctor-location-address');
+        const availableDays = document.getElementById('doctor-available-days');
+        const dayNames = doctor.profile?.availableDays || [];
 
-        if (avatar) avatar.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+        if (avatar) {
+            avatar.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+            avatar.classList.remove(...doctors.map(item => `portrait-${item.id}`));
+            avatar.classList.add(`portrait-${doctor.id}`);
+        }
         if (name) name.textContent = doctor.name;
         if (specialty) specialty.textContent = doctor.specialty;
-        if (experience) experience.textContent = `${doctor.experience} years experience`;
+        setDoctorFact(credentials, `Qualifications: ${doctor.profile?.credentials || 'Details available from the clinic'}`, '✧');
+        setDoctorFact(experience, `${doctor.experience} years of experience`, '▣');
+        setDoctorFact(clinic, doctor.clinic, '⌖');
         if (details) details.textContent = `${doctor.experience} years of experience`;
-        if (fee) fee.textContent = `$${doctor.fee} per visit`;
+        if (aboutHeading) aboutHeading.textContent = `About ${doctor.name}`;
+        if (biography) {
+            biography.textContent = doctor.profile?.biography
+                || `${doctor.name} provides ${doctor.specialty.toLowerCase()} care at ${doctor.clinic}. Contact the clinic for more information about the practice.`;
+        }
+        if (qualifications) {
+            qualifications.replaceChildren();
+            const items = doctor.profile?.qualifications || ['Please contact the clinic for qualification details.'];
+            items.forEach((qualification) => {
+                const item = document.createElement('li');
+                item.textContent = qualification;
+                qualifications.appendChild(item);
+            });
+        }
+        if (locationName) locationName.textContent = doctor.clinic;
+        if (locationAddress) {
+            locationAddress.textContent = doctor.profile?.address || 'Please contact the clinic for location details.';
+        }
+        if (availableDays) {
+            availableDays.replaceChildren();
+            if (dayNames.length) {
+                dayNames.forEach((day) => {
+                    const chip = document.createElement('span');
+                    chip.className = 'available-day-chip';
+                    chip.textContent = day;
+                    availableDays.appendChild(chip);
+                });
+            } else {
+                const note = document.createElement('span');
+                note.className = 'available-days-note';
+                note.textContent = doctor.availability === 'today' ? 'Available today' : 'Available this week';
+                availableDays.appendChild(note);
+            }
+        }
+        if (fee) {
+            const amount = document.createElement('strong');
+            amount.textContent = `$${doctor.fee}`;
+            const unit = document.createElement('span');
+            unit.textContent = 'per visit';
+            fee.replaceChildren(amount, unit);
+        }
+        const availableLabel = document.getElementById('doctor-available-label');
+        if (availableLabel) {
+            availableLabel.textContent = dayNames.length ? `Available ${dayNames.join(', ')}` : 'Available by appointment';
+        }
+        const nextAvailable = document.getElementById('doctor-next-available');
+        if (nextAvailable) {
+            nextAvailable.textContent = getNextAvailableDate(dayNames);
+        }
         renderBookingDoctor(doctor);
+    }
+
+    function setDoctorFact(element, text, icon) {
+        if (!element) return;
+        const symbol = document.createElement('span');
+        symbol.className = 'doctor-fact-icon';
+        symbol.setAttribute('aria-hidden', 'true');
+        symbol.textContent = icon;
+        const value = document.createElement('span');
+        value.textContent = text;
+        element.replaceChildren(symbol, value);
+    }
+
+    function getNextAvailableDate(days) {
+        if (!days.length) return 'Contact the clinic';
+        const weekdayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const today = new Date();
+        for (let offset = 0; offset < 14; offset += 1) {
+            const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+            const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            if (days.includes(weekdayNames[date.getDay()])
+                && appointmentTimes.some(time => appointmentTimeIsAvailable(dateString, time))) {
+                return date.toLocaleDateString(undefined, {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+        }
+        return 'Contact the clinic';
     }
 
     function renderBookingDoctor(doctor) {
@@ -421,8 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.textContent = String(day);
             const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
             button.disabled = date < startOfToday
-                || (date.getTime() === startOfToday.getTime()
-                    && !appointmentTimes.some(time => appointmentTimeIsAvailable(dateString, time)));
+                || !appointmentTimes.some(time => appointmentTimeIsAvailable(dateString, time));
             button.classList.toggle('selected', dateString === selectedBookingDate);
             button.setAttribute('aria-pressed', String(dateString === selectedBookingDate));
             button.setAttribute('aria-label', date.toLocaleDateString(undefined, {
@@ -512,6 +638,129 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const count = document.getElementById('doctor-results-count');
         if (count) count.textContent = `${matches.length} ${matches.length === 1 ? 'doctor' : 'doctors'} found`;
+    }
+
+    function createHomeSpecialtyCard(specialty) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'specialty-card';
+        card.dataset.specialty = specialty;
+
+        const icon = document.createElement('span');
+        icon.className = 'specialty-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        const specialtyIcons = {
+            Cardiology: '♡',
+            Neurology: '◉',
+            Dermatology: '◌',
+            Orthopedics: '✣',
+            Pediatrics: '☺',
+            Dentistry: '⌁'
+        };
+        icon.textContent = specialtyIcons[specialty] || '＋';
+
+        const name = document.createElement('span');
+        name.textContent = specialty;
+        const count = document.createElement('span');
+        count.className = 'specialty-doctor-count';
+        const doctorCount = doctors.filter(doctor => doctor.specialty === specialty).length;
+        count.textContent = `${doctorCount} ${doctorCount === 1 ? 'doctor' : 'doctors'}`;
+        card.append(icon, name, count);
+        return card;
+    }
+
+    function createRecommendedDoctorCard(doctor) {
+        const card = document.createElement('article');
+        card.className = 'doctor-card home-doctor-card';
+
+        const main = document.createElement('div');
+        main.className = 'home-doctor-main';
+        const photo = document.createElement('div');
+        photo.className = 'home-doctor-photo';
+        photo.classList.add(`portrait-${doctor.id}`);
+        photo.setAttribute('aria-hidden', 'true');
+        photo.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+
+        const info = document.createElement('div');
+        info.className = 'home-doctor-info';
+        const name = document.createElement('h3');
+        name.textContent = doctor.name;
+        const specialty = document.createElement('p');
+        specialty.className = 'home-doctor-specialty';
+        specialty.textContent = doctor.specialty;
+        const experience = document.createElement('p');
+        experience.className = 'home-doctor-experience';
+        experience.textContent = `${doctor.experience} years experience`;
+        info.append(name, specialty, experience);
+        main.append(photo, info);
+
+        const footer = document.createElement('div');
+        footer.className = 'home-doctor-footer';
+        const price = document.createElement('div');
+        price.className = 'home-doctor-price';
+        const priceLabel = document.createElement('span');
+        priceLabel.textContent = 'Consultation fee';
+        const amount = document.createElement('strong');
+        amount.textContent = `$${doctor.fee}`;
+        price.append(priceLabel, amount);
+
+        const viewButton = document.createElement('button');
+        viewButton.type = 'button';
+        viewButton.className = 'btn btn-primary doctor-view-button';
+        viewButton.dataset.doctorId = doctor.id;
+        viewButton.textContent = 'View Profile';
+        footer.append(price, viewButton);
+        card.append(main, footer);
+        return card;
+    }
+
+    function renderHomeDashboard(email) {
+        const specialtyList = document.getElementById('home-specialty-list');
+        if (specialtyList) {
+            specialtyList.replaceChildren();
+            [...new Set(doctors.map(doctor => doctor.specialty))]
+                .forEach(specialty => specialtyList.appendChild(createHomeSpecialtyCard(specialty)));
+        }
+
+        const recommendedList = document.getElementById('recommended-doctors');
+        if (recommendedList) {
+            recommendedList.replaceChildren();
+            const recommendedIds = ['sarah-mitchell', 'priya-nair', 'daniel-lee'];
+            recommendedIds
+                .map(id => doctors.find(doctor => doctor.id === id))
+                .filter(Boolean)
+                .forEach(doctor => recommendedList.appendChild(createRecommendedDoctorCard(doctor)));
+        }
+
+        const nextAppointment = document.getElementById('next-appointment-container');
+        if (!nextAppointment) return;
+        nextAppointment.replaceChildren();
+        const appointment = appointmentsForUser(email)
+            .filter(appointmentIsUpcoming)
+            .sort(compareAppointments)[0];
+        if (appointment) {
+            const card = createAppointmentCard(appointment);
+            card.classList.add('next-appointment-card');
+            const actions = card.querySelector('.appointment-actions');
+            const link = document.createElement('a');
+            link.className = 'text-button next-appointment-link';
+            link.href = 'my-appointments.html';
+            link.textContent = 'View appointment';
+            actions.appendChild(link);
+            nextAppointment.appendChild(card);
+            return;
+        }
+
+        const empty = document.createElement('div');
+        empty.className = 'next-appointment-empty';
+        const message = document.createElement('p');
+        message.textContent = 'You don’t have an upcoming appointment yet.';
+        const button = document.createElement('a');
+        button.className = 'btn btn-primary';
+        button.href = 'find-doctors.html';
+        button.textContent = 'Find a doctor';
+        empty.append(message, button);
+        nextAppointment.appendChild(empty);
     }
 
     const savedEmail = localStorage.getItem('medibookUserEmail');
@@ -639,7 +888,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-page]').forEach((control) => {
         control.addEventListener('click', (event) => {
-            if (!isSinglePageApp) return;
+            if (!isSinglePageApp) {
+                const pageUrls = {
+                    home: 'home.html',
+                    'find-doctors': 'find-doctors.html',
+                    appointments: 'my-appointments.html',
+                    profile: 'profile.html'
+                };
+                const destination = pageUrls[control.dataset.page];
+                if (destination) window.location.href = destination;
+                return;
+            }
             event.preventDefault();
             if (control.dataset.page === 'appointments') {
                 renderAppointments(localStorage.getItem('medibookUserEmail'));
@@ -669,6 +928,18 @@ document.addEventListener('DOMContentLoaded', () => {
         .forEach((filter) => {
             filter.addEventListener(filter.tagName === 'INPUT' ? 'input' : 'change', renderDoctors);
         });
+    if (currentPage === 'find-doctors.html') {
+        const searchParams = new URLSearchParams(window.location.search);
+        const searchInput = document.getElementById('doctor-search');
+        const specialtyFilter = document.getElementById('specialty-filter');
+        if (searchInput && searchParams.has('search')) searchInput.value = searchParams.get('search');
+        if (specialtyFilter && searchParams.has('specialty')) {
+            const requestedSpecialty = searchParams.get('specialty');
+            if (Array.from(specialtyFilter.options).some(option => option.value === requestedSpecialty)) {
+                specialtyFilter.value = requestedSpecialty;
+            }
+        }
+    }
     renderDoctors();
 
     document.querySelectorAll('[data-action="clear-filters"]').forEach((button) => {
@@ -686,6 +957,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (event) => {
+        const specialtyControl = event.target.closest('[data-specialty]');
+        if (specialtyControl) {
+            const specialty = specialtyControl.dataset.specialty;
+            if (isSinglePageApp) {
+                const specialtyFilter = document.getElementById('specialty-filter');
+                if (specialtyFilter) specialtyFilter.value = specialty;
+                activatePage('find-doctors');
+                renderDoctors();
+            } else {
+                window.location.href = `find-doctors.html?specialty=${encodeURIComponent(specialty)}`;
+            }
+            return;
+        }
+
         const action = event.target.closest('[data-action]');
         if (action) {
             if (action.dataset.action === 'start-booking') {
@@ -749,9 +1034,13 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault();
             const homeSearch = document.getElementById('home-search-input');
             const doctorSearch = document.getElementById('doctor-search');
-            if (homeSearch && doctorSearch) doctorSearch.value = homeSearch.value;
-            activatePage('find-doctors');
-            renderDoctors();
+            if (isSinglePageApp) {
+                if (homeSearch && doctorSearch) doctorSearch.value = homeSearch.value;
+                activatePage('find-doctors');
+                renderDoctors();
+            } else if (homeSearch) {
+                window.location.href = `find-doctors.html?search=${encodeURIComponent(homeSearch.value.trim())}`;
+            }
         });
     }
 
@@ -820,6 +1109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderAppointments(email);
             renderProfileDetails(email);
+            renderHomeDashboard(email);
 
             const confirmationDetails = document.getElementById('confirmation-details');
             if (confirmationDetails) {

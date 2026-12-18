@@ -1108,3 +1108,394 @@ a {
         padding: 18px;
     }
 }
+
+/* Home dashboard */
+#home-page .content-section {
+    margin-top: 32px;
+}
+#home-page .section-heading {
+    margin-bottom: 16px;
+}
+#home-page .specialty-card {
+    min-height: 150px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 18px;
+    gap: 12px;
+    text-align: left;
+}
+.specialty-card>span:nth-child(2) {
+    color: var(--heading);
+}
+.specialty-doctor-count {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+.home-doctor-card {
+    min-width: 0;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.home-doctor-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+.home-doctor-photo {
+    width: 104px;
+    height: 104px;
+    flex: none;
+    border-radius: 12px;
+    background:
+        radial-gradient(ellipse 23px 29px at 50% 34%, #e8c6af 96%, transparent 100%),
+        radial-gradient(ellipse 34px 35px at 50% 29%, #54443f 96%, transparent 100%),
+        radial-gradient(ellipse 78px 62px at 50% 112%, #fff 94%, transparent 96%),
+        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+    color: transparent;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+}
+.home-doctor-photo.portrait-priya-nair,.doctor-avatar.portrait-priya-nair {
+    background:
+        radial-gradient(ellipse 18% 24% at 50% 36%, #c98e72 96%, transparent 100%),
+        radial-gradient(ellipse 27% 31% at 50% 30%, #28201f 96%, transparent 100%),
+        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
+        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+}
+.home-doctor-photo.portrait-daniel-lee,.doctor-avatar.portrait-daniel-lee {
+    background:
+        radial-gradient(ellipse 18% 24% at 50% 36%, #d2a889 96%, transparent 100%),
+        radial-gradient(ellipse 26% 22% at 50% 29%, #65615b 96%, transparent 100%),
+        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
+        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+}
+.home-doctor-photo.portrait-omar-rahman,.doctor-avatar.portrait-omar-rahman,
+.home-doctor-photo.portrait-amina-yusuf,.doctor-avatar.portrait-amina-yusuf {
+    background:
+        radial-gradient(ellipse 18% 24% at 50% 36%, #a86e51 96%, transparent 100%),
+        radial-gradient(ellipse 27% 31% at 50% 30%, #29201c 96%, transparent 100%),
+        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
+        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+}
+.home-doctor-info {
+    min-width: 0;
+}
+.home-doctor-info h3 {
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+    color: var(--heading);
+    font-size: 18px;
+    line-height: 24px;
+}
+.home-doctor-specialty {
+    margin: 0 0 4px !important;
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+.home-doctor-experience {
+    margin: 0 !important;
+    color: var(--body) !important;
+    font-size: 13px;
+}
+.home-doctor-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+.home-doctor-price {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.home-doctor-price span {
+    color: var(--muted);
+    font-size: 12px;
+}
+.home-doctor-price strong {
+    color: var(--heading);
+    font-size: 20px;
+    line-height: 26px;
+}
+.home-doctor-card .doctor-view-button {
+    min-height: 42px;
+    margin: 0;
+    white-space: nowrap;
+}
+.next-appointment-card {
+    justify-content: space-between;
+    align-items: center;
+}
+.next-appointment-card .appointment-actions {
+    flex-wrap: wrap;
+}
+.next-appointment-empty {
+    min-height: 100px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.next-appointment-empty p {
+    margin: 0;
+    color: var(--body);
+}
+.next-appointment-link {
+    white-space: nowrap;
+}
+
+/* Doctor profile */
+.back-button {
+    margin-bottom: 20px;
+}
+.doctor-profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0,2.1fr) minmax(300px,.98fr);
+    align-items: start;
+    gap: 24px;
+}
+.doctor-profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+.doctor-profile-card,.doctor-about,.doctor-info-card,.doctor-availability-card,.doctor-booking-card {
+    min-width: 0;
+    padding: 28px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+}
+.doctor-profile-header {
+    display: grid;
+    grid-template-columns: 180px minmax(0,1fr);
+    align-items: center;
+    gap: 30px;
+}
+.doctor-avatar {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+        radial-gradient(ellipse 34px 43px at 50% 35%, #e8c6af 96%, transparent 100%),
+        radial-gradient(ellipse 50px 49px at 50% 30%, #54443f 96%, transparent 100%),
+        radial-gradient(ellipse 130px 103px at 50% 114%, #fff 94%, transparent 96%),
+        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+    color: transparent;
+    font-size: 0;
+}
+.doctor-profile-identity h1 {
+    margin: 0 0 6px;
+    color: var(--heading);
+    font-size: 34px;
+    line-height: 42px;
+}
+.doctor-profile-specialty {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+.doctor-profile-facts {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: var(--body);
+    font-size: 14px;
+}
+.doctor-fact-icon {
+    width: 18px;
+    flex: none;
+    color: var(--body);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+}
+.doctor-about h2,.doctor-info-card h2,.doctor-availability-card h2 {
+    margin: 0 0 14px;
+    color: var(--heading);
+    font-size: 20px;
+    line-height: 28px;
+}
+.doctor-about p {
+    margin: 0;
+    color: var(--body);
+    font-size: 16px;
+    line-height: 1.75;
+}
+.doctor-profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+.doctor-info-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.doctor-info-card li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--body);
+    line-height: 1.6;
+}
+.doctor-info-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+}
+.doctor-location-card p {
+    margin: 0 0 8px;
+}
+.doctor-location-card p:first-of-type {
+    color: var(--heading);
+    font-weight: 600;
+}
+.doctor-availability-card h2 {
+    margin-bottom: 12px;
+}
+.doctor-available-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.available-day-chip {
+    min-width: 72px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    text-align: center;
+}
+.available-days-note {
+    color: var(--body);
+}
+.doctor-booking-card {
+    position: sticky;
+    top: 24px;
+    padding: 28px 30px;
+}
+.doctor-booking-label {
+    margin: 0 0 12px;
+    color: var(--body);
+    font-size: 15px;
+}
+.consultation-fee {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+.consultation-fee strong {
+    color: var(--heading);
+    font-size: 36px;
+    line-height: 42px;
+}
+.consultation-fee span {
+    color: var(--muted);
+}
+.doctor-next-availability {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.doctor-next-availability p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    color: var(--body);
+    line-height: 1.5;
+}
+.doctor-next-availability p>span:first-child {
+    color: var(--body);
+    font-weight: 700;
+}
+.doctor-next-availability strong {
+    color: var(--body);
+    font-weight: 400;
+}
+.doctor-booking-card>.btn {
+    width: 100%;
+}
+.doctor-booking-note {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+@media(max-width:950px) {
+    .doctor-profile-layout {
+        grid-template-columns: 1fr;
+    }
+    .doctor-booking-card {
+        position: static;
+    }
+}
+@media(max-width:740px) {
+    .home-doctor-card {
+        padding: 16px;
+    }
+    .home-doctor-photo {
+        width: 82px;
+        height: 82px;
+    }
+    .doctor-profile-header {
+        grid-template-columns: 120px minmax(0,1fr);
+        gap: 20px;
+    }
+    .doctor-avatar {
+        width: 120px;
+        height: 120px;
+    }
+    .doctor-profile-identity h1 {
+        font-size: 28px;
+        line-height: 34px;
+    }
+}
+@media(max-width:560px) {
+    .doctor-profile-card,.doctor-about,.doctor-info-card,.doctor-availability-card,.doctor-booking-card {
+        padding: 22px 18px;
+    }
+    .doctor-profile-header {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .doctor-avatar {
+        width: 100%;
+        max-width: 220px;
+        height: 190px;
+    }
+    .doctor-profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .next-appointment-empty {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
