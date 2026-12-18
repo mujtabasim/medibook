@@ -811,11 +811,8 @@ a {
     box-shadow: 0 0 0 3px rgba(198,83,83,.12);
 }
 .doctor-photo {
-    display: grid;
-    place-items: center;
-    color: var(--primary);
-    font-size: 20px;
-    font-weight: 600;
+    display: block;
+    font-size: 0;
 }
 .doctor-fee {
     margin-top: 12px !important;
@@ -912,12 +909,9 @@ a {
     width: 52px;
     height: 52px;
     border-radius: 50%;
+    display: block;
+    object-fit: cover;
     background: var(--primary-soft);
-    color: var(--primary);
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-    font-weight: 700;
 }
 .booking-doctor-info h2,.appointment-summary-card h2,.booking-section h2,.patient-information-card h2 {
     margin: 0 0 12px;
@@ -1150,37 +1144,9 @@ a {
     height: 104px;
     flex: none;
     border-radius: 12px;
-    background:
-        radial-gradient(ellipse 23px 29px at 50% 34%, #e8c6af 96%, transparent 100%),
-        radial-gradient(ellipse 34px 35px at 50% 29%, #54443f 96%, transparent 100%),
-        radial-gradient(ellipse 78px 62px at 50% 112%, #fff 94%, transparent 96%),
-        linear-gradient(145deg,#d9e2e8,#f2f5f7);
-    color: transparent;
-    display: grid;
-    place-items: center;
-    font-size: 0;
-}
-.home-doctor-photo.portrait-priya-nair,.doctor-avatar.portrait-priya-nair {
-    background:
-        radial-gradient(ellipse 18% 24% at 50% 36%, #c98e72 96%, transparent 100%),
-        radial-gradient(ellipse 27% 31% at 50% 30%, #28201f 96%, transparent 100%),
-        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
-        linear-gradient(145deg,#d9e2e8,#f2f5f7);
-}
-.home-doctor-photo.portrait-daniel-lee,.doctor-avatar.portrait-daniel-lee {
-    background:
-        radial-gradient(ellipse 18% 24% at 50% 36%, #d2a889 96%, transparent 100%),
-        radial-gradient(ellipse 26% 22% at 50% 29%, #65615b 96%, transparent 100%),
-        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
-        linear-gradient(145deg,#d9e2e8,#f2f5f7);
-}
-.home-doctor-photo.portrait-omar-rahman,.doctor-avatar.portrait-omar-rahman,
-.home-doctor-photo.portrait-amina-yusuf,.doctor-avatar.portrait-amina-yusuf {
-    background:
-        radial-gradient(ellipse 18% 24% at 50% 36%, #a86e51 96%, transparent 100%),
-        radial-gradient(ellipse 27% 31% at 50% 30%, #29201c 96%, transparent 100%),
-        radial-gradient(ellipse 72% 62% at 50% 115%, #fff 94%, transparent 96%),
-        linear-gradient(145deg,#d9e2e8,#f2f5f7);
+    display: block;
+    object-fit: cover;
+    background: var(--primary-soft);
 }
 .home-doctor-info {
     min-width: 0;
@@ -1286,18 +1252,12 @@ a {
     gap: 30px;
 }
 .doctor-avatar {
-    position: relative;
+    display: block;
     width: 180px;
     height: 180px;
-    overflow: hidden;
     border-radius: 12px;
-    background:
-        radial-gradient(ellipse 34px 43px at 50% 35%, #e8c6af 96%, transparent 100%),
-        radial-gradient(ellipse 50px 49px at 50% 30%, #54443f 96%, transparent 100%),
-        radial-gradient(ellipse 130px 103px at 50% 114%, #fff 94%, transparent 96%),
-        linear-gradient(145deg,#d9e2e8,#f2f5f7);
-    color: transparent;
-    font-size: 0;
+    object-fit: cover;
+    background: var(--primary-soft);
 }
 .doctor-profile-identity h1 {
     margin: 0 0 6px;

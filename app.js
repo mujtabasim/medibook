@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: 14,
             fee: 120,
             clinic: 'Lakeview Heart & Vascular Center',
+            image: 'images/Dr. Sarah Mitchell.png',
             availability: 'today',
             profile: {
                 credentials: 'MD, FACC',
@@ -21,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 availableDays: ['Mon', 'Wed', 'Fri']
             }
         },
-        { id: 'omar-rahman', name: 'Dr. Omar Rahman', specialty: 'Neurology', experience: 12, fee: 140, clinic: 'NeuroCare Medical Center', availability: 'week' },
+        { id: 'omar-rahman', name: 'Dr. Omar Rahman', specialty: 'Neurology', experience: 12, fee: 140, clinic: 'NeuroCare Medical Center', image: 'images/Dr. Omar Rahman.png', availability: 'week' },
         {
             id: 'priya-nair',
             name: 'Dr. Priya Nair',
@@ -29,12 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: 9,
             fee: 95,
             clinic: 'ClearSkin Dermatology Studio',
+            image: 'images/Dr. Priya Nair.png',
             availability: 'today',
             profile: { credentials: 'MD, FAAD' }
         },
-        { id: 'daniel-lee', name: 'Dr. Daniel Lee', specialty: 'Orthopedics', experience: 16, fee: 130, clinic: 'Summit Orthopedic Clinic', availability: 'week' },
-        { id: 'amina-yusuf', name: 'Dr. Amina Yusuf', specialty: 'Pediatrics', experience: 11, fee: 85, clinic: 'Little Steps Pediatric Care', availability: 'today' },
-        { id: 'james-okafor', name: 'Dr. James Okafor', specialty: 'Dentistry', experience: 8, fee: 75, clinic: 'BrightSmile Dental Clinic', availability: 'week' }
+        { id: 'daniel-lee', name: 'Dr. Daniel Lee', specialty: 'Orthopedics', experience: 16, fee: 130, clinic: 'Summit Orthopedic Clinic', image: 'images/Dr. Daniel Lee.png', availability: 'week' },
+        { id: 'amina-yusuf', name: 'Dr. Amina Yusuf', specialty: 'Pediatrics', experience: 11, fee: 85, clinic: 'Little Steps Pediatric Care', image: 'images/Dr. Amina Yusuf.png', availability: 'today' },
+        { id: 'james-okafor', name: 'Dr. James Okafor', specialty: 'Dentistry', experience: 8, fee: 75, clinic: 'BrightSmile Dental Clinic', image: 'images/Dr. James Okafor.png', availability: 'week' }
     ];
     let selectedDoctor = doctors[0];
     let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -365,9 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const dayNames = doctor.profile?.availableDays || [];
 
         if (avatar) {
-            avatar.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
-            avatar.classList.remove(...doctors.map(item => `portrait-${item.id}`));
-            avatar.classList.add(`portrait-${doctor.id}`);
+            avatar.src = doctor.image;
+            avatar.alt = `${doctor.name} portrait`;
         }
         if (name) name.textContent = doctor.name;
         if (specialty) specialty.textContent = doctor.specialty;
@@ -468,7 +469,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const bookingFee = document.getElementById('booking-doctor-fee');
         const selectedFee = document.getElementById('booking-selected-fee');
         if (bookingSubtitle) bookingSubtitle.textContent = `Choose a date and time with ${doctor.name}.`;
-        if (bookingAvatar) bookingAvatar.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+        if (bookingAvatar) {
+            bookingAvatar.src = doctor.image;
+            bookingAvatar.alt = `${doctor.name} portrait`;
+        }
         if (bookingName) bookingName.textContent = doctor.name;
         if (bookingSpecialty) bookingSpecialty.textContent = doctor.specialty;
         if (bookingClinic) bookingClinic.textContent = doctor.clinic;
@@ -565,10 +569,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('article');
         card.className = 'doctor-card';
 
-        const photo = document.createElement('div');
+        const photo = document.createElement('img');
         photo.className = 'doctor-photo';
-        photo.setAttribute('aria-hidden', 'true');
-        photo.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+        photo.src = doctor.image;
+        photo.alt = `${doctor.name} portrait`;
+        photo.loading = 'lazy';
 
         const info = document.createElement('div');
         info.className = 'doctor-info';
@@ -675,11 +680,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const main = document.createElement('div');
         main.className = 'home-doctor-main';
-        const photo = document.createElement('div');
+        const photo = document.createElement('img');
         photo.className = 'home-doctor-photo';
-        photo.classList.add(`portrait-${doctor.id}`);
-        photo.setAttribute('aria-hidden', 'true');
-        photo.textContent = initialsForName(doctor.name.replace(/^Dr\.\s*/, ''));
+        photo.src = doctor.image;
+        photo.alt = `${doctor.name} portrait`;
+        photo.loading = 'lazy';
 
         const info = document.createElement('div');
         info.className = 'home-doctor-info';
