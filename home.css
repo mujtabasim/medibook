@@ -1,2 +1,58 @@
 /* Home dashboard */
-#home-page .page-heading{margin-bottom:28px}#home-page .search-bar{margin-bottom:36px}#home-page .specialty-grid{margin-top:16px}#home-page .doctor-grid{margin-top:16px}#next-appointment-container{margin-top:16px}.specialty-card{min-height:130px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--heading);font-weight:600;transition:transform .2s,border-color .2s}.specialty-card:hover{transform:translateY(-3px);border-color:var(--primary)}.specialty-icon{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:22px}.doctor-card{padding:20px;display:flex;flex-direction:column;gap:12px}.doctor-card h3{margin:0;color:var(--heading);font-size:18px}.doctor-card p{margin:0;color:var(--muted)}
+#home-page .page-heading {
+    margin-bottom: 28px;
+}
+#home-page .search-bar {
+    margin-bottom: 36px;
+}
+#home-page .specialty-grid {
+    margin-top: 16px;
+}
+#home-page .doctor-grid {
+    margin-top: 16px;
+}
+#next-appointment-container {
+    margin-top: 16px;
+}
+.specialty-card {
+    min-height: 130px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--heading);
+    font-weight: 600;
+    transition: transform .2s,border-color .2s;
+}
+.specialty-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+.specialty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+.doctor-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.doctor-card h3 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 18px;
+}
+.doctor-card p {
+    margin: 0;
+    color: var(--muted);
+}

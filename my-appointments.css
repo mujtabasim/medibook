@@ -1,2 +1,73 @@
 /* Appointments page */
-#appointments-page .content-section{margin-top:34px}.appointment-list{margin-top:16px}.appointment-card{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.appointment-main{display:flex;align-items:center;gap:16px}.appointment-date{width:64px;min-width:64px;padding:10px 6px;border-radius:10px;background:var(--primary-soft);color:var(--primary);text-align:center}.appointment-date strong{display:block;font-size:22px;line-height:26px}.appointment-date span{font-size:12px;font-weight:600;text-transform:uppercase}.appointment-info h3{margin:0 0 4px;color:var(--heading);font-size:17px}.appointment-info p{margin:0;color:var(--muted)}.appointment-actions{display:flex;align-items:center;gap:10px}.status-badge{display:inline-flex;padding:5px 10px;border-radius:20px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:600}@media(max-width:650px){.appointment-card,.appointment-main{align-items:flex-start}.appointment-card{flex-direction:column}.appointment-actions{width:100%;flex-wrap:wrap}}
+#appointments-page .content-section {
+    margin-top: 34px;
+}
+.appointment-list {
+    margin-top: 16px;
+}
+.appointment-card {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.appointment-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.appointment-date {
+    width: 64px;
+    min-width: 64px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    text-align: center;
+}
+.appointment-date strong {
+    display: block;
+    font-size: 22px;
+    line-height: 26px;
+}
+.appointment-date span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.appointment-info h3 {
+    margin: 0 0 4px;
+    color: var(--heading);
+    font-size: 17px;
+}
+.appointment-info p {
+    margin: 0;
+    color: var(--muted);
+}
+.appointment-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.status-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+@media(max-width:650px) {
+    .appointment-card,.appointment-main {
+        align-items: flex-start;
+    }
+    .appointment-card {
+        flex-direction: column;
+    }
+    .appointment-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
